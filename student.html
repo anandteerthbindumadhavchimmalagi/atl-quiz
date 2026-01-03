@@ -1,0 +1,53 @@
+<!<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Student Login</h2>
+
+    <input type="text" id="sname" placeholder="Student Name">
+    <input type="text" id="sclass" placeholder="Class">
+    <input type="text" id="sroll" placeholder="Roll Number">
+
+    <button onclick="startExam()">Start Exam</button>
+</div>
+
+<script>
+if (localStorage.getItem("teacherLogged") !== "yes") {
+    alert("Teacher login required");
+    window.location.href = "index.html";
+}
+
+function startExam() {
+    const name = sname.value.trim();
+    const cls  = sclass.value.trim();
+    const roll = sroll.value.trim();
+
+    if (name === "" || cls === "" || roll === "") {
+        alert("Fill all details");
+        return;
+    }
+
+    // UNIQUE STUDENT KEY
+    const studentKey = "attempted_" + name + "_" + roll;
+
+    if (localStorage.getItem(studentKey) === "yes") {
+        alert("This student already attempted the exam.");
+        return;
+    }
+
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentClass", cls);
+    localStorage.setItem("studentRoll", roll);
+    localStorage.setItem("currentStudentKey", studentKey);
+
+    window.location.href = "quiz.html";
+}
+</script>
+
+</body>
+</html>

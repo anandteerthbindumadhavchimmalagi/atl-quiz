@@ -1,0 +1,72 @@
+<<!DOCTYPE html>
+<html>
+<head>
+    <title>ATL Quiz Certificate</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .certificate {
+            position: relative;
+            width: 900px;
+            height: 600px;
+            background-image: url('certificate-bg.png');
+            background-size: cover;
+            margin: 50px auto;
+            border: 2px solid #ccc;
+        }
+        .name {
+            position: absolute;
+            top: 250px;
+            width: 100%;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1B365D;
+        }
+        .rank {
+            position: absolute;
+            top: 310px;
+            width: 100%;
+            text-align: center;
+            font-size: 22px;
+            color: #1B365D;
+        }
+        .download-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificate">
+    <div class="name" id="studentName"></div>
+    <div class="rank">Scored: 100 / 100</div>
+</div>
+
+<button class="download-btn" onclick="downloadCertificate()">Download Certificate</button>
+
+<script>
+    // Display student name
+    document.getElementById("studentName").innerText = localStorage.getItem("studentName");
+
+    function downloadCertificate() {
+        const certificate = document.querySelector(".certificate");
+        html2canvas(certificate).then(canvas => {
+            const link = document.createElement("a");
+            link.download = localStorage.getItem("studentName") + "_ATL_Certificate.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+</script>
+
+<!-- Include html2canvas library for screenshot -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>
